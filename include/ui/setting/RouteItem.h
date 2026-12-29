@@ -18,6 +18,7 @@ class QLabel;
 class RouteDnsEditor;
 class RouteQuickListsPage;
 class RouteRulesPage;
+namespace AppRoutes { class Page; }
 
 namespace Validation {
     class Form;
@@ -98,6 +99,7 @@ private:
     Validation::Form* form = nullptr;
 
     RouteRulesPage* rulesPage = nullptr;
+    AppRoutes::Page* appPage = nullptr;
 
     RouteQuickListsPage* quickListsPage = nullptr;
 

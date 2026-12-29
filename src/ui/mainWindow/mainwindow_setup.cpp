@@ -391,7 +391,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         m_autoSelectorDialog->raise();
         m_autoSelectorDialog->activateWindow();
     });
-    connect(ui->actionCheck_For_Update, &QAction::triggered, this, [=,this] { runOnNewThread([=,this] { CheckUpdate(); }); });
+    ui->actionCheck_For_Update->setVisible(false); // The upstream updater would replace this fork.
     connect(ui->actionAbout, &QAction::triggered, this, [=, this] {
         USE_DIALOG(DialogAbout)
     });

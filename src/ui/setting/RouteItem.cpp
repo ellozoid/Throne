@@ -1,4 +1,5 @@
 #include "include/ui/setting/RouteItem.h"
+#include "include/ui/setting/route/AppRoutes.h"
 
 #include "include/configs/common/Protocols.h"
 #include "include/configs/generate.h"
@@ -193,7 +194,20 @@ RouteItem::RouteItem(QWidget *parent, const std::shared_ptr<Configs::RouteProfil
         if (ui->tabWidget->isTabVisible(i)) visibleTabs++;
     }
     ui->tabWidget->tabBar()->setVisible(visibleTabs > 1);
-    ui->tabWidget->setCurrentWidget(quickListsPage);
+    appPage = new AppRoutes::Page(chain, [this] {
+        rulesPage->reload();
+        quickListsPage->scheduleRefresh();
+        refreshEndpointSubtitles();
+        recordStep();
+    });
+    ui->tabWidget->insertTab(0, appPage, QStringLiteral("Приложения и адреса"));
+    connect(ui->tabWidget, &QTabWidget::currentChanged, this, [this] {
+        if (ui->tabWidget->currentWidget() == appPage) {
+            quickListsPage->flush();
+            appPage->reload();
+        }
+    });
+    ui->tabWidget->setCurrentWidget(appPage);
 
     form = new Validation::Form(this);
     form->attachStatus(ui->buttonBox);
@@ -555,6 +569,7 @@ void RouteItem::refreshEndpointSubtitles() {
 }
 
 void RouteItem::reloadRules() {
+    if (appPage) appPage->reload();
     if (rulesPage != nullptr) rulesPage->reload();
     if (quickListsPage != nullptr) quickListsPage->scheduleRefresh();
 }
@@ -644,6 +659,7 @@ void RouteItem::restoreState(const EditState& state) {
     ui->autoUpdateCheck->setChecked(state.autoUpdate);
     present = state;
     rulesPage->restore(changed);
+    appPage->reload();
     quickListsPage->scheduleRefresh();
     refreshEndpointSubtitles();
 }

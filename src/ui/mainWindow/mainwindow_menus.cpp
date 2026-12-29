@@ -204,7 +204,9 @@ void MainWindow::setupRoutingMenu() {
             action->setText(tr("%1 (downloading)").arg(label));
             runOnNewThread([this, guard = QPointer<QAction>(action), country, label] {
                 const QString url = Configs::routeProfilesUrl + QStringLiteral("Profile_") + country;
-                auto resp = NetworkRequestHelper::HttpGet(Configs::get_jsdelivr_link(url), {.maxBytes = RouteUpdate::kMaxDownloadBytes});
+                Configs_network::HttpGetOptions options;
+                options.maxBytes = RouteUpdate::kMaxDownloadBytes;
+                auto resp = NetworkRequestHelper::HttpGet(Configs::get_jsdelivr_link(url), options);
                 // A blocked network may also answer with a page of its own.
                 if (!resp.error.isEmpty() || !resp.data.trimmed().startsWith("throne://")) {
                     if (const QString copy = Configs::bundled_route_profile(url); !copy.isEmpty()) {
@@ -245,6 +247,10 @@ void MainWindow::setupRoutingMenu() {
     auto *moreRoutesMenu = new QMenu(tr("More"), menu);
     moreRoutesMenu->installEventFilter(this);
 
+    auto* appsAction = menu->addAction(QStringLiteral("Приложения и адреса…"));
+    appsAction->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+J")));
+    addAction(appsAction);
+    connect(appsAction, &QAction::triggered, this, [this] { openRouteProfileEditor(Configs::ActiveRouteId()); });
     menu->addAction(ui->menu_routing_settings);
     menu->addAction(ui->menu_edit_route);
     menu->addMenu(downloadMenu);
