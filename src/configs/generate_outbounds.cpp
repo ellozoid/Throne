@@ -545,7 +545,10 @@ namespace Configs {
                     out.traffic->profiles.append(routeGroup.chainWrapper);
                 }
                 const auto named = routeGroup.profile;
-                if (named != nullptr) ctx.result->outboundNames.insert(tag, profileDisplayName(named));
+                if (named != nullptr) {
+                    ctx.result->outboundNames.insert(tag, profileDisplayName(named));
+                    ctx.result->routeProfileIds.insert(tag, named->id);
+                }
                 if (named != nullptr && out.traffic) nameRouteTraffic(*out.traffic, named);
                 if (out.traffic) ctx.result->chainGroups.append(*out.traffic);
             }
@@ -558,6 +561,7 @@ namespace Configs {
                 buildChainAroundSelector(ctx, *selectorGroup, selector.profile, false, &selector);
                 if (!ctx.error.isEmpty()) return;
                 ctx.result->outboundNames.insert(hopTag(tags::routeChainPrefix, selector.suffix), profileDisplayName(selector.profile));
+                ctx.result->routeProfileIds.insert(hopTag(tags::routeChainPrefix, selector.suffix), selector.profile->id);
             }
 
             // preferred_by resolves an endpoint out of the endpoint manager, so nothing detours into these.

@@ -1,4 +1,5 @@
 #include "include/ui/mainwindow.h"
+#include "include/ui/setting/route/LiveRoutes.h"
 
 #include "include/ui/mainWindow/MainWindowInternal.h"
 #include "include/engine/EngineHost.h"
@@ -417,6 +418,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     }
 
     setupConnectionList();
+    ui->stats_widget->addTab(new AppRoutes::LivePage(true,ui->stats_widget),QStringLiteral("Приложения"));
+    ui->stats_widget->addTab(new AppRoutes::LivePage(false,ui->stats_widget),QStringLiteral("Сайты и IP"));
     int statsTabSlot = 0;
     for (const auto &name : Configs::dataManager->settingsRepo->stats_tab_order) {
         for (int from = statsTabSlot; from < ui->stats_widget->count(); ++from) {

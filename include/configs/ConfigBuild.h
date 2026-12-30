@@ -77,6 +77,7 @@ namespace Configs
         QString vpnExitTag = "proxy";
         // Rule-addressable outbound tag -> the profile it stands for, so connections are named after it.
         QHash<QString, QString> outboundNames;
+        QHash<QString, int> routeProfileIds; // Actual runtime outbound tag -> assigned server ID.
         // Every profile the config was built from, chain hops and route members included.
         QSet<int> involvedProfiles;
         // The routing profile it was built with; -1 for a custom full config.

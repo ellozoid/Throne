@@ -239,7 +239,7 @@ namespace Engine {
             // Before the core starts, so that a change to any of them meanwhile gets its restart hint.
             Configs::SetRunningProfiles(result->involvedProfiles);
             Configs::SetRunningRoute(result->routeId);
-            Configs::SetRunningRouteRules({result->routeRuleOrigins, result->outboundNames, result->vpnEndpointProfiles});
+            Configs::SetRunningRouteRules({result->routeRuleOrigins, result->outboundNames, result->routeProfileIds, result->vpnEndpointProfiles});
 
             libcore::LoadConfigReq req;
             req.core_config = QJsonObject2QString(result->coreConfig, true).toStdString();

@@ -225,6 +225,13 @@ class Page final : public QWidget {
         changed();
     }
 
+public:
+    void addPrograms() {
+        ProcessPicker::Match mode = ProcessPicker::Match::Path;
+        const auto values = ProcessPicker::Pick(this, {mode, ProcessPicker::Match::Name}, &mode);
+        add(mode == ProcessPicker::Match::Name ? &Rule::process_name : &Rule::process_path, values);
+    }
+
     void addAddress() {
         QDialog dialog(this);
         dialog.setWindowTitle("Добавить адреса");
@@ -316,11 +323,7 @@ public:
         help->setWordWrap(true);
         layout->addWidget(help);
         for (auto button : {app, address, change, raiseRule, lowerRule, remove}) button->setAutoDefault(false);
-        connect(app, &QPushButton::clicked, this, [this] {
-            ProcessPicker::Match mode = ProcessPicker::Match::Path;
-            const auto values = ProcessPicker::Pick(this, {mode, ProcessPicker::Match::Name}, &mode);
-            add(mode == ProcessPicker::Match::Name ? &Rule::process_name : &Rule::process_path, values);
-        });
+        connect(app, &QPushButton::clicked, this, &Page::addPrograms);
         connect(address, &QPushButton::clicked, this, &Page::addAddress);
         connect(search, &QLineEdit::textChanged, this, &Page::filter);
         connect(scope, &QComboBox::currentIndexChanged, this, &Page::filter);

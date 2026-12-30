@@ -42,6 +42,7 @@ namespace Configs
     struct RunningRouteRules {
         QList<RouteRuleOrigin> origins;
         QHash<QString, QString> outboundNames;
+        QHash<QString, int> routeProfileIds; // Actual runtime outbound tag -> assigned server ID.
         QMap<QString, int> vpnEndpointProfiles;
     };
 
