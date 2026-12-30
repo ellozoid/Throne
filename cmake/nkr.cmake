@@ -2,6 +2,10 @@
 if (NOT DEFINED INPUT_VERSION)
     set(INPUT_VERSION "$ENV{INPUT_VERSION}")
 endif ()
+# Local builds must advertise the upstream base version for subscription negotiation.
+if ("${INPUT_VERSION}" STREQUAL "")
+    set(INPUT_VERSION "1.5.0")
+endif ()
 set(NKR_VERSION "${INPUT_VERSION}")
 
 # Derive numeric parts for Windows PE VERSIONINFO (X.Y.Z.W) from NKR_VERSION.
